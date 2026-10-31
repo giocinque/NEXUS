@@ -13,10 +13,10 @@ additional software (used by SimX)
 2. Ramulator: DRAM timing simulator
 
 Reg File sim:
-  cd NEXUS
-  mkdir build && cd build
-  ../configure
-  make -C sim/NEXUS run
+1. cd NEXUS
+2. mkdir build && cd build
+3. ../configure
+4. make -C sim/NEXUS run
 
 Register file:
 1. size: 4 warps x 4 threads x 32 registers. Each reg is 32 bits

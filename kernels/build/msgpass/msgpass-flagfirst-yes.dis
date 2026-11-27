@@ -1,0 +1,34 @@
+
+build/msgpass/msgpass-flagfirst-yes.elf:	file format elf32-littleriscv
+
+Disassembly of section .text:
+
+80000000 <kernel>:
+80000000: f3 26 10 cc  	csrr	a3, 0xcc1
+80000004: 73 27 00 fc  	csrr	a4, 0xfc0
+80000008: 33 07 d7 02  	mul	a4, a4, a3
+8000000c: f3 26 00 cc  	csrr	a3, 0xcc0
+80000010: 33 07 d7 00  	add	a4, a4, a3
+80000014: f3 27 20 cc  	csrr	a5, 0xcc2
+80000018: 93 16 27 00  	slli	a3, a4, 0x2
+8000001c: 63 8e 07 00  	beqz	a5, 0x80000038 <.LBB0_3>
+
+80000020 <.LBB0_1>:
+80000020: 2f a7 05 40  	amoor.w	a4, zero, (a1)
+80000024: e3 0e 07 fe  	beqz	a4, 0x80000020 <.LBB0_1>
+80000028: 33 05 d5 00  	add	a0, a0, a3
+8000002c: 83 25 05 00  	lw	a1, 0x0(a0)
+80000030: 13 05 06 00  	mv	a0, a2
+80000034: 6f 00 80 01  	j	0x8000004c <.LBB0_4>
+
+80000038 <.LBB0_3>:
+80000038: 13 06 10 00  	li	a2, 0x1
+8000003c: 2f a0 c5 08  	amoswap.w	zero, a2, (a1)
+80000040: 93 15 17 00  	slli	a1, a4, 0x1
+80000044: b3 85 e5 00  	add	a1, a1, a4
+80000048: 93 85 15 00  	addi	a1, a1, 0x1
+
+8000004c <.LBB0_4>:
+8000004c: 33 05 d5 00  	add	a0, a0, a3
+80000050: 23 20 b5 00  	sw	a1, 0x0(a0)
+80000054: 67 80 00 00  	ret

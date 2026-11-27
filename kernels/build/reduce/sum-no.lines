@@ -1,0 +1,47 @@
+0x80000000	sum-no.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000004	sum-no.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000008	sum-no.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x8000000c	sum-no.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000010	sum-no.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000014	sum-no.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000018	sum-no.c:8	unsigned stride = blockDim.x * gridDim.x, acc = 0;
+0x8000001c	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000020	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000024	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000028	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000002c	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000038	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000003c	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000040	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000044	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000048	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000004c	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000050	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000054	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000058	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000005c	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000060	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000064	sum-no.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000068	sum-no.c:10	s[tid] = acc;
+0x8000006c	sum-no.c:10	s[tid] = acc;
+0x80000070	sum-no.c:10	s[tid] = acc;
+0x80000074	sum-no.c:10	s[tid] = acc;
+0x80000078	sum-no.c:10	s[tid] = acc;
+0x8000007c	sum-no.c:11	for (unsigned step = 1; step < warps; step *= 2) {
+0x80000090	sum-no.c:12	__syncthreads();                                  // partner's partial is written
+0x80000094	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x80000098	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x8000009c	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000a0	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000a4	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000a8	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000ac	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000b0	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000b4	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000b8	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000bc	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000c0	sum-no.c:13	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000c8	sum-no.c:16	}
+0x800000cc	sum-no.c:15	if (warp == 0) atomicAdd(out, s[tid]);
+0x800000d0	sum-no.c:15	if (warp == 0) atomicAdd(out, s[tid]);
+0x800000d4	sum-no.c:16	}

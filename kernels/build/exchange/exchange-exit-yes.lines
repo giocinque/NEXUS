@@ -1,0 +1,26 @@
+0x80000000	exchange-exit-yes.c:6	unsigned warp = warpIdx, lanes = nx_lanes, lane = laneIdx, warps = nx_warps;
+0x80000004	exchange-exit-yes.c:8	if (warp == 0) return;                              // early exit
+0x80000014	exchange-exit-yes.c:7	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000018	exchange-exit-yes.c:7	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000001c	exchange-exit-yes.c:7	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000020	exchange-exit-yes.c:7	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000024	exchange-exit-yes.c:7	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000028	exchange-exit-yes.c:7	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000002c	exchange-exit-yes.c:9	s[warp * lanes + lane] = gid + 1000;
+0x80000030	exchange-exit-yes.c:9	s[warp * lanes + lane] = gid + 1000;
+0x80000034	exchange-exit-yes.c:9	s[warp * lanes + lane] = gid + 1000;
+0x80000038	exchange-exit-yes.c:9	s[warp * lanes + lane] = gid + 1000;
+0x8000003c	exchange-exit-yes.c:9	s[warp * lanes + lane] = gid + 1000;
+0x80000040	exchange-exit-yes.c:10	__syncthreads();
+0x80000044	exchange-exit-yes.c:11	unsigned nw = (warp + 1) % warps;
+0x80000048	exchange-exit-yes.c:11	unsigned nw = (warp + 1) % warps;
+0x8000004c	exchange-exit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000050	exchange-exit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000054	exchange-exit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000058	exchange-exit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x8000005c	exchange-exit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000060	exchange-exit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000064	exchange-exit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000068	exchange-exit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x8000006c	exchange-exit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000070	exchange-exit-yes.c:13	}

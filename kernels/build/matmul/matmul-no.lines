@@ -1,0 +1,150 @@
+0x80000000	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000004	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000008	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x8000000c	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000010	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000014	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000018	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x8000001c	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000020	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000024	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000028	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x8000002c	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000030	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000034	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000038	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x8000003c	matmul-no.c:7	__global__ kernel(const unsigned *A, const unsigned *Bm, unsigned *C, unsigned N) {
+0x80000040	matmul-no.c:9	unsigned T = blockDim.x, tid = threadIdx.x;
+0x80000044	matmul-no.c:9	unsigned T = blockDim.x, tid = threadIdx.x;
+0x80000048	matmul-no.c:9	unsigned T = blockDim.x, tid = threadIdx.x;
+0x8000004c	matmul-no.c:9	unsigned T = blockDim.x, tid = threadIdx.x;
+0x80000050	matmul-no.c:10	unsigned rows = N / gridDim.x, row0 = blockIdx.x * rows;
+0x80000054	matmul-no.c:10	unsigned rows = N / gridDim.x, row0 = blockIdx.x * rows;
+0x80000058	matmul-no.c:10	unsigned rows = N / gridDim.x, row0 = blockIdx.x * rows;
+0x8000005c	matmul-no.c:12	unsigned per = rows * N / T;                        // outputs per thread (<= 4)
+0x80000060	matmul-no.c:14	for (unsigned j = 0; j < 4; ++j) acc[j] = 0;
+0x80000064	matmul-no.c:14	for (unsigned j = 0; j < 4; ++j) acc[j] = 0;
+0x80000068	matmul-no.c:14	for (unsigned j = 0; j < 4; ++j) acc[j] = 0;
+0x8000006c	matmul-no.c:14	for (unsigned j = 0; j < 4; ++j) acc[j] = 0;
+0x80000070	matmul-no.c:9	unsigned T = blockDim.x, tid = threadIdx.x;
+0x80000074	matmul-no.c:9	unsigned T = blockDim.x, tid = threadIdx.x;
+0x80000078	matmul-no.c:9	unsigned T = blockDim.x, tid = threadIdx.x;
+0x8000007c	matmul-no.c:10	unsigned rows = N / gridDim.x, row0 = blockIdx.x * rows;
+0x80000084	matmul-no.c:12	unsigned per = rows * N / T;                        // outputs per thread (<= 4)
+0x80000088	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000c0	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000c4	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000c8	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000cc	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000d0	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000d4	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000d8	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000dc	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000e0	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000e4	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000e8	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000ec	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000f0	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x800000f4	matmul-no.c:24	__syncthreads();                                  // tile consumed
+0x800000f8	matmul-no.c:24	__syncthreads();                                  // tile consumed
+0x800000fc	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x80000104	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x80000108	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x8000010c	matmul-no.c:15	for (unsigned kt = 0; kt < N; kt += TK) {
+0x80000110	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x80000128	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x8000012c	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x80000130	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x80000134	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x80000138	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x8000013c	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x80000140	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x80000144	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x80000148	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x8000014c	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x80000150	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x80000154	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x80000158	matmul-no.c:16	for (unsigned e = tid; e < rows * TK; e += T) As[e] = A[(row0 + e / TK) * N + kt + e % TK];
+0x80000168	matmul-no.c:17	for (unsigned e = tid; e < TK * N; e += T)    Bs[e] = Bm[(kt + e / N) * N + e % N];
+0x8000016c	matmul-no.c:17	for (unsigned e = tid; e < TK * N; e += T)    Bs[e] = Bm[(kt + e / N) * N + e % N];
+0x80000170	matmul-no.c:17	for (unsigned e = tid; e < TK * N; e += T)    Bs[e] = Bm[(kt + e / N) * N + e % N];
+0x80000174	matmul-no.c:17	for (unsigned e = tid; e < TK * N; e += T)    Bs[e] = Bm[(kt + e / N) * N + e % N];
+0x80000178	matmul-no.c:17	for (unsigned e = tid; e < TK * N; e += T)    Bs[e] = Bm[(kt + e / N) * N + e % N];
+0x8000017c	matmul-no.c:17	for (unsigned e = tid; e < TK * N; e += T)    Bs[e] = Bm[(kt + e / N) * N + e % N];
+0x80000180	matmul-no.c:17	for (unsigned e = tid; e < TK * N; e += T)    Bs[e] = Bm[(kt + e / N) * N + e % N];
+0x80000184	matmul-no.c:17	for (unsigned e = tid; e < TK * N; e += T)    Bs[e] = Bm[(kt + e / N) * N + e % N];
+0x80000188	matmul-no.c:17	for (unsigned e = tid; e < TK * N; e += T)    Bs[e] = Bm[(kt + e / N) * N + e % N];
+0x8000018c	matmul-no.c:18	__syncthreads();                                  // tile loaded
+0x80000190	matmul-no.c:18	__syncthreads();                                  // tile loaded
+0x80000194	matmul-no.c:18	__syncthreads();                                  // tile loaded
+0x800001a4	matmul-no.c:20	unsigned o = tid + j * T, r = o / N, c = o % N, sum = 0;
+0x800001b0	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001b4	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001b8	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001bc	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001c0	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001c4	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001c8	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001cc	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001d0	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001d4	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001d8	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001dc	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001e0	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001e4	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001e8	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001ec	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001f0	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001f4	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001f8	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x800001fc	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000200	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000204	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000208	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x8000020c	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000210	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000214	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000218	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x8000021c	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000220	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000224	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000228	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x8000022c	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000230	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000234	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000238	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x8000023c	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000240	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000244	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000248	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x8000024c	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000250	matmul-no.c:22	acc[j] += sum;
+0x80000254	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000258	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x8000025c	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000260	matmul-no.c:21	for (unsigned k = 0; k < TK; ++k) sum += As[r * TK + k] * Bs[k * N + c];
+0x80000264	matmul-no.c:22	acc[j] += sum;
+0x80000268	matmul-no.c:22	acc[j] += sum;
+0x8000026c	matmul-no.c:19	for (unsigned j = 0; j < per; ++j) {
+0x80000270	matmul-no.c:19	for (unsigned j = 0; j < per; ++j) {
+0x80000274	matmul-no.c:19	for (unsigned j = 0; j < per; ++j) {
+0x80000278	matmul-no.c:19	for (unsigned j = 0; j < per; ++j) {
+0x8000027c	matmul-no.c:19	for (unsigned j = 0; j < per; ++j) {
+0x80000288	matmul-no.c:26	for (unsigned j = 0; j < per; ++j) {
+0x80000294	matmul-no.c:28	C[(row0 + o / N) * N + o % N] = acc[j];
+0x80000298	matmul-no.c:28	C[(row0 + o / N) * N + o % N] = acc[j];
+0x8000029c	matmul-no.c:28	C[(row0 + o / N) * N + o % N] = acc[j];
+0x800002a0	matmul-no.c:28	C[(row0 + o / N) * N + o % N] = acc[j];
+0x800002a4	matmul-no.c:28	C[(row0 + o / N) * N + o % N] = acc[j];
+0x800002a8	matmul-no.c:28	C[(row0 + o / N) * N + o % N] = acc[j];
+0x800002ac	matmul-no.c:28	C[(row0 + o / N) * N + o % N] = acc[j];
+0x800002b0	matmul-no.c:28	C[(row0 + o / N) * N + o % N] = acc[j];
+0x800002b4	matmul-no.c:28	C[(row0 + o / N) * N + o % N] = acc[j];
+0x800002b8	matmul-no.c:28	C[(row0 + o / N) * N + o % N] = acc[j];
+0x800002bc	matmul-no.c:28	C[(row0 + o / N) * N + o % N] = acc[j];
+0x800002c0	matmul-no.c:26	for (unsigned j = 0; j < per; ++j) {
+0x800002c4	matmul-no.c:26	for (unsigned j = 0; j < per; ++j) {
+0x800002c8	matmul-no.c:26	for (unsigned j = 0; j < per; ++j) {
+0x800002cc	matmul-no.c:26	for (unsigned j = 0; j < per; ++j) {
+0x80000304	matmul-no.c:30	}
+0x80000308	matmul-no.c:30	}

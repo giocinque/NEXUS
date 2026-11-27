@@ -1,0 +1,31 @@
+0x80000000	stencil-nobar2-yes.c:6	unsigned tid = threadIdx.x, B = blockDim.x;
+0x80000004	stencil-nobar2-yes.c:6	unsigned tid = threadIdx.x, B = blockDim.x;
+0x80000008	stencil-nobar2-yes.c:6	unsigned tid = threadIdx.x, B = blockDim.x;
+0x8000000c	stencil-nobar2-yes.c:6	unsigned tid = threadIdx.x, B = blockDim.x;
+0x80000010	stencil-nobar2-yes.c:6	unsigned tid = threadIdx.x, B = blockDim.x;
+0x80000014	stencil-nobar2-yes.c:6	unsigned tid = threadIdx.x, B = blockDim.x;
+0x80000018	stencil-nobar2-yes.c:6	unsigned tid = threadIdx.x, B = blockDim.x;
+0x8000001c	stencil-nobar2-yes.c:7	unsigned gid = blockIdx.x * B + tid;
+0x80000020	stencil-nobar2-yes.c:7	unsigned gid = blockIdx.x * B + tid;
+0x80000024	stencil-nobar2-yes.c:7	unsigned gid = blockIdx.x * B + tid;
+0x80000028	stencil-nobar2-yes.c:8	s[tid] = in[gid];
+0x8000002c	stencil-nobar2-yes.c:8	s[tid] = in[gid];
+0x80000030	stencil-nobar2-yes.c:8	s[tid] = in[gid];
+0x80000034	stencil-nobar2-yes.c:8	s[tid] = in[gid];
+0x80000038	stencil-nobar2-yes.c:8	s[tid] = in[gid];
+0x8000003c	stencil-nobar2-yes.c:8	s[tid] = in[gid];
+0x80000040	stencil-nobar2-yes.c:8	s[tid] = in[gid];
+0x80000044	stencil-nobar2-yes.c:9	__syncthreads();
+0x80000048	stencil-nobar2-yes.c:16	out[gid] = s[tid];
+0x8000004c	stencil-nobar2-yes.c:10	for (unsigned r = 0; r < rounds; ++r) {
+0x80000074	stencil-nobar2-yes.c:11	unsigned v = s[(tid + B - 1) % B] + s[tid] + s[(tid + 1) % B];
+0x80000078	stencil-nobar2-yes.c:11	unsigned v = s[(tid + B - 1) % B] + s[tid] + s[(tid + 1) % B];
+0x8000007c	stencil-nobar2-yes.c:11	unsigned v = s[(tid + B - 1) % B] + s[tid] + s[(tid + 1) % B];
+0x80000080	stencil-nobar2-yes.c:12	__syncthreads();
+0x80000084	stencil-nobar2-yes.c:11	unsigned v = s[(tid + B - 1) % B] + s[tid] + s[(tid + 1) % B];
+0x80000088	stencil-nobar2-yes.c:10	for (unsigned r = 0; r < rounds; ++r) {
+0x8000008c	stencil-nobar2-yes.c:13	s[tid] = v;
+0x80000090	stencil-nobar2-yes.c:10	for (unsigned r = 0; r < rounds; ++r) {
+0x80000094	stencil-nobar2-yes.c:16	out[gid] = s[tid];
+0x80000098	stencil-nobar2-yes.c:16	out[gid] = s[tid];
+0x8000009c	stencil-nobar2-yes.c:17	}

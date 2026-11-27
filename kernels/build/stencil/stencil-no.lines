@@ -1,0 +1,33 @@
+0x80000000	stencil-no.c:7	unsigned tid = threadIdx.x, B = blockDim.x;
+0x80000004	stencil-no.c:7	unsigned tid = threadIdx.x, B = blockDim.x;
+0x80000008	stencil-no.c:7	unsigned tid = threadIdx.x, B = blockDim.x;
+0x8000000c	stencil-no.c:7	unsigned tid = threadIdx.x, B = blockDim.x;
+0x80000010	stencil-no.c:7	unsigned tid = threadIdx.x, B = blockDim.x;
+0x80000014	stencil-no.c:7	unsigned tid = threadIdx.x, B = blockDim.x;
+0x80000018	stencil-no.c:7	unsigned tid = threadIdx.x, B = blockDim.x;
+0x8000001c	stencil-no.c:8	unsigned gid = blockIdx.x * B + tid;
+0x80000020	stencil-no.c:8	unsigned gid = blockIdx.x * B + tid;
+0x80000024	stencil-no.c:8	unsigned gid = blockIdx.x * B + tid;
+0x80000028	stencil-no.c:9	s[tid] = in[gid];
+0x8000002c	stencil-no.c:9	s[tid] = in[gid];
+0x80000030	stencil-no.c:9	s[tid] = in[gid];
+0x80000034	stencil-no.c:9	s[tid] = in[gid];
+0x80000038	stencil-no.c:9	s[tid] = in[gid];
+0x8000003c	stencil-no.c:9	s[tid] = in[gid];
+0x80000040	stencil-no.c:9	s[tid] = in[gid];
+0x80000044	stencil-no.c:10	__syncthreads();
+0x80000048	stencil-no.c:11	for (unsigned r = 0; r < rounds; ++r) {
+0x80000070	stencil-no.c:12	unsigned v = s[(tid + B - 1) % B] + s[tid] + s[(tid + 1) % B];
+0x80000074	stencil-no.c:12	unsigned v = s[(tid + B - 1) % B] + s[tid] + s[(tid + 1) % B];
+0x80000078	stencil-no.c:12	unsigned v = s[(tid + B - 1) % B] + s[tid] + s[(tid + 1) % B];
+0x8000007c	stencil-no.c:12	unsigned v = s[(tid + B - 1) % B] + s[tid] + s[(tid + 1) % B];
+0x80000080	stencil-no.c:12	unsigned v = s[(tid + B - 1) % B] + s[tid] + s[(tid + 1) % B];
+0x80000084	stencil-no.c:13	__syncthreads();                                  // everyone has read
+0x80000088	stencil-no.c:14	s[tid] = v;
+0x8000008c	stencil-no.c:15	__syncthreads();                                  // everyone has written
+0x80000090	stencil-no.c:11	for (unsigned r = 0; r < rounds; ++r) {
+0x80000094	stencil-no.c:11	for (unsigned r = 0; r < rounds; ++r) {
+0x80000098	stencil-no.c:17	out[gid] = s[tid];
+0x8000009c	stencil-no.c:17	out[gid] = s[tid];
+0x800000a0	stencil-no.c:17	out[gid] = s[tid];
+0x800000a4	stencil-no.c:18	}

@@ -1,0 +1,28 @@
+0x80000000	hist-atomic-no.c:4	unsigned stride = blockDim.x * gridDim.x;
+0x80000004	hist-atomic-no.c:4	unsigned stride = blockDim.x * gridDim.x;
+0x80000008	hist-atomic-no.c:4	unsigned stride = blockDim.x * gridDim.x;
+0x8000000c	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000010	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000014	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000018	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000001c	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000020	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000024	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000028	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000034	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000038	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000003c	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000040	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000044	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000048	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000004c	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000050	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000054	hist-atomic-no.c:6	atomicAdd(&hist[data[i] & 15], 1u);
+0x80000058	hist-atomic-no.c:6	atomicAdd(&hist[data[i] & 15], 1u);
+0x8000005c	hist-atomic-no.c:6	atomicAdd(&hist[data[i] & 15], 1u);
+0x80000060	hist-atomic-no.c:6	atomicAdd(&hist[data[i] & 15], 1u);
+0x80000064	hist-atomic-no.c:6	atomicAdd(&hist[data[i] & 15], 1u);
+0x80000068	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000006c	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000070	hist-atomic-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000074	hist-atomic-no.c:7	}

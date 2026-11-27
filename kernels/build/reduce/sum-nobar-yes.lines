@@ -1,0 +1,44 @@
+0x80000000	sum-nobar-yes.c:6	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000004	sum-nobar-yes.c:6	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000008	sum-nobar-yes.c:6	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x8000000c	sum-nobar-yes.c:6	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000010	sum-nobar-yes.c:6	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000014	sum-nobar-yes.c:6	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000018	sum-nobar-yes.c:7	unsigned stride = blockDim.x * gridDim.x, acc = 0;
+0x8000001c	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000020	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000024	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000028	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000002c	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000038	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000003c	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000040	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000044	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000048	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000004c	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000050	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000054	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000058	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000005c	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000060	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000064	sum-nobar-yes.c:8	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000068	sum-nobar-yes.c:9	s[tid] = acc;
+0x8000006c	sum-nobar-yes.c:9	s[tid] = acc;
+0x80000070	sum-nobar-yes.c:9	s[tid] = acc;
+0x80000074	sum-nobar-yes.c:9	s[tid] = acc;
+0x80000078	sum-nobar-yes.c:9	s[tid] = acc;
+0x8000007c	sum-nobar-yes.c:10	for (unsigned step = 1; step < warps; step *= 2) {
+0x80000090	sum-nobar-yes.c:12	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x80000094	sum-nobar-yes.c:12	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x80000098	sum-nobar-yes.c:12	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x8000009c	sum-nobar-yes.c:12	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000a0	sum-nobar-yes.c:12	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000a4	sum-nobar-yes.c:12	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000a8	sum-nobar-yes.c:12	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000ac	sum-nobar-yes.c:12	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000b0	sum-nobar-yes.c:12	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000b4	sum-nobar-yes.c:12	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000b8	sum-nobar-yes.c:12	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000c0	sum-nobar-yes.c:15	}
+0x800000c4	sum-nobar-yes.c:14	if (warp == 0) atomicAdd(out, s[tid]);
+0x800000c8	sum-nobar-yes.c:15	}

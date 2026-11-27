@@ -1,0 +1,48 @@
+0x80000000	sum-extrabar-yes.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000004	sum-extrabar-yes.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000008	sum-extrabar-yes.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x8000000c	sum-extrabar-yes.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000010	sum-extrabar-yes.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000014	sum-extrabar-yes.c:7	unsigned tid = threadIdx.x, lanes = nx_lanes, warp = warpIdx, warps = nx_warps;
+0x80000018	sum-extrabar-yes.c:8	unsigned stride = blockDim.x * gridDim.x, acc = 0;
+0x8000001c	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000020	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000024	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000028	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000002c	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000038	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000003c	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000040	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000044	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000048	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000004c	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000050	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000054	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000058	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x8000005c	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000060	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000064	sum-extrabar-yes.c:9	for (unsigned i = blockIdx.x * blockDim.x + tid; i < n; i += stride) acc += in[i];
+0x80000068	sum-extrabar-yes.c:10	s[tid] = acc;
+0x8000006c	sum-extrabar-yes.c:10	s[tid] = acc;
+0x80000070	sum-extrabar-yes.c:10	s[tid] = acc;
+0x80000074	sum-extrabar-yes.c:10	s[tid] = acc;
+0x80000078	sum-extrabar-yes.c:10	s[tid] = acc;
+0x8000007c	sum-extrabar-yes.c:11	for (unsigned step = 1; step < warps; step *= 2) {
+0x80000090	sum-extrabar-yes.c:12	__syncthreads();
+0x80000094	sum-extrabar-yes.c:13	__syncthreads();                                  // redundant
+0x80000098	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x8000009c	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000a0	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000a4	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000a8	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000ac	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000b0	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000b4	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000b8	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000bc	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000c0	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000c4	sum-extrabar-yes.c:14	if (warp % (2 * step) == 0) s[tid] += s[tid + step * lanes];
+0x800000cc	sum-extrabar-yes.c:17	}
+0x800000d0	sum-extrabar-yes.c:16	if (warp == 0) atomicAdd(out, s[tid]);
+0x800000d4	sum-extrabar-yes.c:16	if (warp == 0) atomicAdd(out, s[tid]);
+0x800000d8	sum-extrabar-yes.c:17	}

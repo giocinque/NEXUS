@@ -1,0 +1,29 @@
+
+build/accum/accum-yes.elf:	file format elf32-littleriscv
+
+Disassembly of section .text:
+
+80000000 <kernel>:
+80000000: 73 26 20 cc  	csrr	a2, 0xcc2
+80000004: f3 26 10 fc  	csrr	a3, 0xfc1
+80000008: 73 27 00 fc  	csrr	a4, 0xfc0
+8000000c: 33 86 c6 02  	mul	a2, a3, a2
+80000010: b3 06 e6 02  	mul	a3, a2, a4
+80000014: f3 27 10 cc  	csrr	a5, 0xcc1
+80000018: 33 87 e7 02  	mul	a4, a5, a4
+8000001c: 73 28 00 cc  	csrr	a6, 0xcc0
+80000020: 93 96 26 00  	slli	a3, a3, 0x2
+80000024: 13 17 27 00  	slli	a4, a4, 0x2
+80000028: 33 05 e5 00  	add	a0, a0, a4
+8000002c: 33 05 d5 00  	add	a0, a0, a3
+80000030: 13 18 28 00  	slli	a6, a6, 0x2
+80000034: 33 05 05 01  	add	a0, a0, a6
+80000038: 03 25 05 00  	lw	a0, 0x0(a0)
+8000003c: 13 16 26 00  	slli	a2, a2, 0x2
+80000040: 93 97 27 00  	slli	a5, a5, 0x2
+80000044: b3 85 f5 00  	add	a1, a1, a5
+80000048: b3 85 c5 00  	add	a1, a1, a2
+8000004c: 03 a6 05 00  	lw	a2, 0x0(a1)
+80000050: 33 05 a6 00  	add	a0, a2, a0
+80000054: 23 a0 a5 00  	sw	a0, 0x0(a1)
+80000058: 67 80 00 00  	ret

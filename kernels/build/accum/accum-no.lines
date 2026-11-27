@@ -1,0 +1,21 @@
+0x80000000	accum-no.c:6	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000004	accum-no.c:6	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000008	accum-no.c:6	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000000c	accum-no.c:6	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000010	accum-no.c:6	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000014	accum-no.c:6	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000018	accum-no.c:6	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000001c	accum-no.c:6	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000020	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x80000024	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x80000028	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x8000002c	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x80000030	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x80000034	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x80000038	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x8000003c	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x80000040	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x80000044	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x80000048	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x8000004c	accum-no.c:8	atomicAdd(&acc[slot], in[gid]);
+0x80000050	accum-no.c:9	}

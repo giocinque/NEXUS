@@ -1,0 +1,5 @@
+# Keep Unix line endings (LF) in every text file, on every OS. Bash refuses
+# scripts with Windows line endings (the ./nexus command, build_corpus.sh),
+# and LF everywhere keeps diffs clean between Windows, Linux and macOS.
+* text=auto eol=lf
+*.bin binary

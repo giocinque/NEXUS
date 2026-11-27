@@ -1,0 +1,42 @@
+
+build/map/vecadd-no.elf:	file format elf32-littleriscv
+
+Disassembly of section .text:
+
+80000000 <kernel>:
+80000000: 73 28 10 fc  	csrr	a6, 0xfc1
+80000004: f3 27 00 fc  	csrr	a5, 0xfc0
+80000008: 33 87 07 03  	mul	a4, a5, a6
+8000000c: f3 28 20 cc  	csrr	a7, 0xcc2
+80000010: b3 83 e8 02  	mul	t2, a7, a4
+80000014: f3 22 10 cc  	csrr	t0, 0xcc1
+80000018: 33 8e f2 02  	mul	t3, t0, a5
+8000001c: 73 23 00 cc  	csrr	t1, 0xcc0
+80000020: 33 0e c3 01  	add	t3, t1, t3
+80000024: b3 03 7e 00  	add	t2, t3, t2
+80000028: 63 fa d3 04  	bgeu	t2, a3, 0x8000007c <.LBB0_3>
+8000002c: 73 2e 20 fc  	csrr	t3, 0xfc2
+80000030: 33 07 c7 03  	mul	a4, a4, t3
+80000034: 33 88 08 03  	mul	a6, a7, a6
+80000038: 33 88 02 01  	add	a6, t0, a6
+8000003c: b3 87 07 03  	mul	a5, a5, a6
+80000040: b3 07 f3 00  	add	a5, t1, a5
+80000044: 93 93 23 00  	slli	t2, t2, 0x2
+80000048: 33 06 76 00  	add	a2, a2, t2
+8000004c: 13 18 27 00  	slli	a6, a4, 0x2
+80000050: b3 85 75 00  	add	a1, a1, t2
+80000054: 33 05 75 00  	add	a0, a0, t2
+
+80000058 <.LBB0_2>:
+80000058: 83 28 05 00  	lw	a7, 0x0(a0)
+8000005c: 83 a2 05 00  	lw	t0, 0x0(a1)
+80000060: b3 88 12 01  	add	a7, t0, a7
+80000064: 23 20 16 01  	sw	a7, 0x0(a2)
+80000068: b3 87 e7 00  	add	a5, a5, a4
+8000006c: 33 06 06 01  	add	a2, a2, a6
+80000070: b3 85 05 01  	add	a1, a1, a6
+80000074: 33 05 05 01  	add	a0, a0, a6
+80000078: e3 e0 d7 fe  	bltu	a5, a3, 0x80000058 <.LBB0_2>
+
+8000007c <.LBB0_3>:
+8000007c: 67 80 00 00  	ret

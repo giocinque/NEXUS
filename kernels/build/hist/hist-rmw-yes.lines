@@ -1,0 +1,29 @@
+0x80000000	hist-rmw-yes.c:5	unsigned stride = blockDim.x * gridDim.x;
+0x80000004	hist-rmw-yes.c:5	unsigned stride = blockDim.x * gridDim.x;
+0x80000008	hist-rmw-yes.c:5	unsigned stride = blockDim.x * gridDim.x;
+0x8000000c	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000010	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000014	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000018	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x8000001c	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000020	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000024	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000028	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000034	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000038	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x8000003c	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000040	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000044	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000048	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x8000004c	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000050	hist-rmw-yes.c:7	unsigned b = data[i] & 15;
+0x80000054	hist-rmw-yes.c:7	unsigned b = data[i] & 15;
+0x80000058	hist-rmw-yes.c:8	hist[b] = hist[b] + 1;
+0x8000005c	hist-rmw-yes.c:8	hist[b] = hist[b] + 1;
+0x80000060	hist-rmw-yes.c:8	hist[b] = hist[b] + 1;
+0x80000064	hist-rmw-yes.c:8	hist[b] = hist[b] + 1;
+0x80000068	hist-rmw-yes.c:8	hist[b] = hist[b] + 1;
+0x8000006c	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000070	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000074	hist-rmw-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride) {
+0x80000078	hist-rmw-yes.c:10	}

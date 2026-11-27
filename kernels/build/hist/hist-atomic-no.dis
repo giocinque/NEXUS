@@ -1,0 +1,40 @@
+
+build/hist/hist-atomic-no.elf:	file format elf32-littleriscv
+
+Disassembly of section .text:
+
+80000000 <kernel>:
+80000000: f3 27 10 fc  	csrr	a5, 0xfc1
+80000004: 73 27 00 fc  	csrr	a4, 0xfc0
+80000008: b3 06 f7 02  	mul	a3, a4, a5
+8000000c: 73 28 20 cc  	csrr	a6, 0xcc2
+80000010: 33 03 d8 02  	mul	t1, a6, a3
+80000014: f3 28 10 cc  	csrr	a7, 0xcc1
+80000018: b3 83 e8 02  	mul	t2, a7, a4
+8000001c: f3 22 00 cc  	csrr	t0, 0xcc0
+80000020: b3 83 72 00  	add	t2, t0, t2
+80000024: 33 83 63 00  	add	t1, t2, t1
+80000028: 63 76 c3 04  	bgeu	t1, a2, 0x80000074 <.LBB0_3>
+8000002c: f3 23 20 fc  	csrr	t2, 0xfc2
+80000030: b3 86 76 02  	mul	a3, a3, t2
+80000034: b3 07 f8 02  	mul	a5, a6, a5
+80000038: b3 87 f8 00  	add	a5, a7, a5
+8000003c: 33 07 f7 02  	mul	a4, a4, a5
+80000040: 33 87 e2 00  	add	a4, t0, a4
+80000044: 13 13 23 00  	slli	t1, t1, 0x2
+80000048: 33 05 65 00  	add	a0, a0, t1
+8000004c: 93 97 26 00  	slli	a5, a3, 0x2
+80000050: 13 08 10 00  	li	a6, 0x1
+
+80000054 <.LBB0_2>:
+80000054: 83 28 05 00  	lw	a7, 0x0(a0)
+80000058: 93 f8 f8 00  	andi	a7, a7, 0xf
+8000005c: 93 98 28 00  	slli	a7, a7, 0x2
+80000060: b3 88 15 01  	add	a7, a1, a7
+80000064: 2f a0 08 01  	amoadd.w	zero, a6, (a7)
+80000068: 33 07 d7 00  	add	a4, a4, a3
+8000006c: 33 05 f5 00  	add	a0, a0, a5
+80000070: e3 62 c7 fe  	bltu	a4, a2, 0x80000054 <.LBB0_2>
+
+80000074 <.LBB0_3>:
+80000074: 67 80 00 00  	ret

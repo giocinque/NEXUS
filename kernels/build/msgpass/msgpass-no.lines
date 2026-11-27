@@ -1,0 +1,25 @@
+0x80000000	msgpass-no.c:7	unsigned tid = threadIdx.x;
+0x80000004	msgpass-no.c:7	unsigned tid = threadIdx.x;
+0x80000008	msgpass-no.c:7	unsigned tid = threadIdx.x;
+0x8000000c	msgpass-no.c:7	unsigned tid = threadIdx.x;
+0x80000010	msgpass-no.c:8	if (blockIdx.x == 0) {
+0x80000014	msgpass-no.c:7	unsigned tid = threadIdx.x;
+0x80000018	msgpass-no.c:8	if (blockIdx.x == 0) {
+0x8000001c	msgpass-no.c:13	while (atomicLoad(flag) == 0) { }                 // every lane reads the same flag
+0x80000020	msgpass-no.c:13	while (atomicLoad(flag) == 0) { }                 // every lane reads the same flag
+0x80000024	msgpass-no.c:14	out[tid] = data[tid];
+0x80000028	msgpass-no.c:14	out[tid] = data[tid];
+0x8000002c	msgpass-no.c:14	out[tid] = data[tid];
+0x80000030	msgpass-no.c:14	out[tid] = data[tid];
+0x80000034	msgpass-no.c:14	out[tid] = data[tid];
+0x80000038	msgpass-no.c:16	}
+0x8000003c	msgpass-no.c:9	data[tid] = tid * 3 + 1;
+0x80000040	msgpass-no.c:9	data[tid] = tid * 3 + 1;
+0x80000044	msgpass-no.c:9	data[tid] = tid * 3 + 1;
+0x80000048	msgpass-no.c:9	data[tid] = tid * 3 + 1;
+0x8000004c	msgpass-no.c:9	data[tid] = tid * 3 + 1;
+0x80000050	msgpass-no.c:9	data[tid] = tid * 3 + 1;
+0x80000054	msgpass-no.c:10	__syncthreads();                                  // all producer warps wrote
+0x80000058	msgpass-no.c:10	__syncthreads();                                  // all producer warps wrote
+0x8000005c	msgpass-no.c:11	atomicExch(flag, 1u);                             // publish
+0x80000060	msgpass-no.c:16	}

@@ -1,0 +1,16 @@
+
+build/simt/spinlock-yes.elf:	file format elf32-littleriscv
+
+Disassembly of section .text:
+
+80000000 <kernel>:
+80000000: 13 06 10 00  	li	a2, 0x1
+
+80000004 <.LBB0_1>:
+80000004: af 26 c5 08  	amoswap.w	a3, a2, (a0)
+80000008: e3 9e 06 fe  	bnez	a3, 0x80000004 <.LBB0_1>
+8000000c: 03 a6 05 00  	lw	a2, 0x0(a1)
+80000010: 13 06 16 00  	addi	a2, a2, 0x1
+80000014: 23 a0 c5 00  	sw	a2, 0x0(a1)
+80000018: 2f 20 05 08  	amoswap.w	zero, zero, (a0)
+8000001c: 67 80 00 00  	ret

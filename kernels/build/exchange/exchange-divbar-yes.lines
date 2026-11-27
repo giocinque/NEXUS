@@ -1,0 +1,29 @@
+0x80000000	exchange-divbar-yes.c:7	unsigned warp = warpIdx, lanes = nx_lanes, lane = laneIdx, warps = nx_warps;
+0x80000004	exchange-divbar-yes.c:7	unsigned warp = warpIdx, lanes = nx_lanes, lane = laneIdx, warps = nx_warps;
+0x80000008	exchange-divbar-yes.c:7	unsigned warp = warpIdx, lanes = nx_lanes, lane = laneIdx, warps = nx_warps;
+0x8000000c	exchange-divbar-yes.c:7	unsigned warp = warpIdx, lanes = nx_lanes, lane = laneIdx, warps = nx_warps;
+0x80000010	exchange-divbar-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000014	exchange-divbar-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000018	exchange-divbar-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000001c	exchange-divbar-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000020	exchange-divbar-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000024	exchange-divbar-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000028	exchange-divbar-yes.c:9	unsigned nw = (warp + 1) % warps;
+0x8000002c	exchange-divbar-yes.c:9	unsigned nw = (warp + 1) % warps;
+0x80000030	exchange-divbar-yes.c:10	if (warp & 1) {
+0x8000004c	exchange-divbar-yes.c:10	if (warp & 1) {
+0x80000050	exchange-divbar-yes.c:15	__syncthreads();
+0x80000054	exchange-divbar-yes.c:16	s[warp * lanes + lane] = gid + 2000;
+0x80000058	exchange-divbar-yes.c:16	s[warp * lanes + lane] = gid + 2000;
+0x8000005c	exchange-divbar-yes.c:16	s[warp * lanes + lane] = gid + 2000;
+0x80000060	exchange-divbar-yes.c:16	s[warp * lanes + lane] = gid + 2000;
+0x80000064	exchange-divbar-yes.c:17	out[gid] = s[nw * lanes + lane] + 1;
+0x80000068	exchange-divbar-yes.c:17	out[gid] = s[nw * lanes + lane] + 1;
+0x8000006c	exchange-divbar-yes.c:17	out[gid] = s[nw * lanes + lane] + 1;
+0x80000070	exchange-divbar-yes.c:11	s[warp * lanes + lane] = gid + 1000;
+0x80000074	exchange-divbar-yes.c:11	s[warp * lanes + lane] = gid + 1000;
+0x80000078	exchange-divbar-yes.c:11	s[warp * lanes + lane] = gid + 1000;
+0x8000007c	exchange-divbar-yes.c:11	s[warp * lanes + lane] = gid + 1000;
+0x80000080	exchange-divbar-yes.c:12	__syncthreads();
+0x80000084	exchange-divbar-yes.c:13	out[gid] = s[nw * lanes + lane];
+0x80000094	exchange-divbar-yes.c:19	}

@@ -1,0 +1,23 @@
+0x80000000	accum-yes.c:10	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000004	accum-yes.c:10	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000008	accum-yes.c:10	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000000c	accum-yes.c:10	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000010	accum-yes.c:10	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000014	accum-yes.c:10	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000018	accum-yes.c:10	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000001c	accum-yes.c:10	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000020	accum-yes.c:12	acc[slot] += in[gid];
+0x80000024	accum-yes.c:12	acc[slot] += in[gid];
+0x80000028	accum-yes.c:12	acc[slot] += in[gid];
+0x8000002c	accum-yes.c:12	acc[slot] += in[gid];
+0x80000030	accum-yes.c:12	acc[slot] += in[gid];
+0x80000034	accum-yes.c:12	acc[slot] += in[gid];
+0x80000038	accum-yes.c:12	acc[slot] += in[gid];
+0x8000003c	accum-yes.c:12	acc[slot] += in[gid];
+0x80000040	accum-yes.c:12	acc[slot] += in[gid];
+0x80000044	accum-yes.c:12	acc[slot] += in[gid];
+0x80000048	accum-yes.c:12	acc[slot] += in[gid];
+0x8000004c	accum-yes.c:12	acc[slot] += in[gid];
+0x80000050	accum-yes.c:12	acc[slot] += in[gid];
+0x80000054	accum-yes.c:12	acc[slot] += in[gid];
+0x80000058	accum-yes.c:13	}

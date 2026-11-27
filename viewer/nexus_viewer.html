@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS trace viewer</title>
+<!--
+  NEXUS trace viewer (D34). One self-contained page, no libraries, works offline.
+  Input: trace files written by the simulator (`nexus -b k.bin --trace t.json`, or
+  results/traces/*.json from `nexus --corpus`). Open them with the button or drop
+  them on the page. viewer/bundle.py embeds traces for a one-file demo.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f1f1ee; --line: #e2e2dd; --grid: #ececea;
+  --text: #191919; --text-2: #666666; --text-3: #8c8c8c;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+  --k-alu: #c9c9c4; --k-read: #257de0; --k-write: #f47230; --k-atomic: #6a4ce2; --k-bar: #f2a600;
+  --wait: #d8d8d2; --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d; --cursor: #191919;
+  --sel: rgba(37,125,224,.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121212; --surface: #191919; --surface-2: #222222; --line: #333333; --grid: #262626;
+    --text: #efefef; --text-2: #9c9c9c; --text-3: #777777;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+    --k-alu: #4a4a4a; --k-read: #338ced; --k-write: #e76624; --k-atomic: #9887ef; --k-bar: #d28e05;
+    --wait: #3a3a3a; --cursor: #efefef; --sel: rgba(51,140,237,.18);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+code, pre, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; }
+button, select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--text-3); }
+button.on { background: var(--text); color: var(--surface); border-color: var(--text); }
+header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 15px; margin: 0 12px 0 0; letter-spacing: .02em; }
+header h1 span { color: var(--text-2); font-weight: 400; }
+header label { color: var(--text-2); display: flex; gap: 6px; align-items: center; }
+header select { max-width: 360px; }
+.spacer { flex: 1; }
+#empty { max-width: 720px; margin: 60px auto; padding: 28px; background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; color: var(--text-2); }
+#empty h2 { color: var(--text); margin-top: 0; font-size: 17px; }
+#empty code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+#compare { margin: 12px 16px 0; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; display: none; }
+#compare b { font-weight: 600; }
+#panes { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 12px 16px 40px; }
+#panes.two { grid-template-columns: 1fr 1fr; }
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.pane-head { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; }
+.pane-head .title { font-weight: 600; font-size: 14px; }
+.pane-head .meta { color: var(--text-2); }
+.badge { display: inline-flex; gap: 5px; align-items: center; padding: 1px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+.badge.good { border-color: var(--good); }
+.badge.bad { border-color: var(--critical); }
+.badge .ic { font-weight: 700; }
+.badge.good .ic { color: var(--good); }
+.badge.bad .ic { color: var(--critical); }
+.tl-wrap { position: relative; padding: 8px 14px 4px; }
+.tl-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.tl-controls .cur { margin-left: 6px; color: var(--text-2); }
+.tl-controls input[type=range] { flex: 1; min-width: 120px; }
+canvas.tl { display: block; width: 100%; cursor: crosshair; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-2); font-size: 12px; margin: 6px 0 2px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.legend i.hatch { background: repeating-linear-gradient(45deg, var(--wait) 0 2px, transparent 2px 4px); border: 1px solid var(--wait); }
+.legend i.tri { width: 0; height: 0; border-radius: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 9px solid var(--critical); }
+.legend i.dash { width: 2px; height: 12px; background: var(--good); }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.panel { padding: 10px 14px 14px; border-right: 1px solid var(--line); min-width: 0; }
+.panel:last-child { border-right: 0; }
+.panel h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin: 0 0 8px; font-weight: 600; }
+.scroll { max-height: 440px; overflow: auto; }
+.insp-row { display: grid; grid-template-columns: 76px 1fr; gap: 2px 8px; margin-bottom: 2px; }
+.insp-row > span:first-child { color: var(--text-2); }
+.srcline { display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 1px 4px; border-radius: 4px; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.srcline .ln { color: var(--text-3); text-align: right; }
+.srcline.now { background: var(--sel); }
+.srcline.now .ln { color: var(--text); font-weight: 700; }
+.srcline.flag { box-shadow: inset 3px 0 0 var(--critical); }
+.region { margin-bottom: 12px; }
+.region-head { display: flex; gap: 8px; align-items: baseline; margin-bottom: 4px; }
+.region-head b { font-weight: 600; }
+.region-head .meta { color: var(--text-2); font-size: 12px; }
+.region-head button { padding: 0 6px; font-size: 11px; }
+.cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; }
+.cell { position: relative; height: 24px; border-radius: 3px; font-size: 11px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; color: var(--text); background: var(--surface-2); border: 1px solid transparent; cursor: default; }
+.cell.uninit { background: repeating-linear-gradient(45deg, var(--grid) 0 3px, transparent 3px 6px); color: var(--text-3); }
+.cell.host { background: var(--surface-2); }
+.cell.w { color: #fff; }
+.cell.touch { outline: 2px solid var(--text); outline-offset: -1px; }
+.cell.race::after { content: ""; position: absolute; top: 0; right: 0; border-left: 8px solid transparent; border-top: 8px solid var(--critical); }
+.cell.race { border: 2px solid var(--critical); }
+.cell.selw { outline: 2px dashed var(--critical); outline-offset: -1px; }
+.finding { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; cursor: pointer; }
+.finding:hover { border-color: var(--text-3); }
+.finding.sel { border-color: var(--critical); box-shadow: 0 0 0 1px var(--critical); }
+.finding .fk { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+.finding .fk .ic { color: var(--critical); font-weight: 700; }
+.finding pre { margin: 0; white-space: pre-wrap; word-break: break-word; color: var(--text-2); }
+.finding.error .fk .ic { color: var(--critical); }
+.note { color: var(--text-2); font-size: 12px; }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; box-shadow: 0 6px 18px rgba(0,0,0,.15); max-width: 460px; display: none; font-size: 12px; }
+#tip .mono { white-space: pre-wrap; }
+#drop { position: fixed; inset: 0; background: rgba(37,125,224,.10); border: 3px dashed var(--s1); display: none; z-index: 30; align-items: center; justify-content: center; font-size: 18px; color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <h1>NEXUS <span>trace viewer</span></h1>
+  <label>Trace <select id="selA"></select></label>
+  <label>Compare with <select id="selB"></select></label>
+  <label><input type="checkbox" id="sync" checked> link cursors</label>
+  <span class="spacer"></span>
+  <button id="openBtn">Open trace files…</button>
+  <input type="file" id="file" accept=".json,application/json" multiple hidden>
+</header>
+<div id="empty">
+  <h2>Open a NEXUS trace</h2>
+  <p>Traces are written by the simulator. Run the corpus with <code>src/nexus --corpus kernels/build --out results</code>
+  and open files from <code>results/traces/</code>, or trace one kernel with
+  <code>src/nexus -b k.bin --sms 1 --warps 4 --trace t.json</code>.</p>
+  <p>Select several files at once (for example a <code>_fail</code> and a <code>_pass</code> trace of the same kernel)
+  to compare two schedules side by side. You can also drop files anywhere on this page.</p>
+</div>
+<div id="compare"></div>
+<div id="panes"></div>
+<div id="tip"></div>
+<div id="drop">Drop trace files to open them</div>
+
+<script id="embedded-traces" type="application/json">[]</script>
+<script>
+"use strict";
+// ---------------------------------------------------------------------------
+// Library of loaded traces
+// ---------------------------------------------------------------------------
+const LIB = [];          // {id, name, t (raw), p (prepared, lazy)}
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const hex = v => "0x" + (v >>> 0).toString(16).padStart(8, "0");
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const SERIES = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"];
+
+function addTrace(t, name) {
+  if (!t || t.format !== "nexus-trace-1") { alert(name + ": not a NEXUS trace (format nexus-trace-1)"); return null; }
+  const id = LIB.length;
+  LIB.push({ id, name, t, p: null });
+  return id;
+}
+function traceLabel(e) {
+  const t = e.t;
+  return `${t.kernel} · ${t.config.sms}×${t.config.warps} · ${t.label} · ${t.scheduler}`;
+}
+function prepared(id) { const e = LIB[id]; if (!e.p) e.p = prepare(e.t); return e.p; }
+
+// ---------------------------------------------------------------------------
+// Turning a trace into things that are quick to draw
+// ---------------------------------------------------------------------------
+function amo(op, old, v) {
+  if (old === undefined) return undefined;
+  const s = x => x | 0, u = x => x >>> 0;
+  switch (op) {
+    case "amoswap.w": return u(v);
+    case "amoadd.w": return u(old + v);
+    case "amoxor.w": return u(old ^ v);
+    case "amoand.w": return u(old & v);
+    case "amoor.w": return u(old | v);
+    case "amomin.w": return u(Math.min(s(old), s(v)));
+    case "amomax.w": return u(Math.max(s(old), s(v)));
+    case "amominu.w": return Math.min(u(old), u(v));
+    case "amomaxu.w": return Math.max(u(old), u(v));
+  }
+  return undefined;
+}
+
+function prepare(t) {
+  const P = { t };
+  const nsm = t.config.sms, nw = t.config.warps;
+  P.rows = nsm * nw; P.nw = nw; P.nsm = nsm;
+  P.rowName = r => nsm === 1 ? `warp ${r}` : `sm${Math.floor(r / nw)} w${r % nw}`;
+  P.prog = new Map(t.program.map(([pc, asm, loc, src]) => [pc, { asm, loc, src, mn: asm.split(/\s+/)[0] }]));
+
+  // Steps
+  P.steps = t.steps.map((s, i) => {
+    const st = { i, sm: s[0], w: s[1], row: s[0] * nw + s[1], pc: s[2], mask: s[3] >>> 0, bar: s[4], kind: null, space: 0, acc: [] };
+    if (s.length > 5) {
+      st.kind = s[5]; st.space = s[6];
+      let lanes = s[7];
+      if (lanes === null) { lanes = []; for (let l = 0; l < 32; l++) if (st.mask >>> l & 1) lanes.push(l); }
+      const a = s[8], vals = s[9];
+      for (let k = 0; k < lanes.length; k++)
+        st.acc.push({ lane: lanes[k], addr: Array.isArray(a) ? a[k] : a.b + a.s * k, value: vals[k] >>> 0 });
+    }
+    return st;
+  });
+  P.n = P.steps.length;
+
+  // Barrier waits, releases, exits
+  P.waits = []; P.releases = []; P.exits = new Map();
+  const open = new Map();                       // row -> arrival step
+  for (const s of P.steps) {
+    if (s.bar === 1) open.set(s.row, s.i);
+    else if (s.bar === 2) {
+      P.releases.push({ i: s.i, sm: s.sm, pc: s.pc });
+      for (const [row, from] of [...open]) if (Math.floor(row / nw) === s.sm) { P.waits.push({ row, from, to: s.i }); open.delete(row); }
+    } else if (s.bar === 3) P.exits.set(s.row, s.i);
+  }
+  for (const [row, from] of open) P.waits.push({ row, from, to: P.n, open: true });
+
+  // Regions and memory words
+  P.regions = t.regions.map((r, k) => ({ ...r, k, words: [] }));
+  P.regionOf = (space, addr) => P.regions.find(r => r.space === space && addr >= r.base && addr < r.base + r.size);
+  const words = new Map();
+  const key = (sp, a) => sp + ":" + a;
+  const word = (sp, a) => {
+    const k = key(sp, a & ~3);
+    let w = words.get(k);
+    if (!w) { w = { space: sp, addr: a & ~3, init: undefined, ev: [], race: Infinity, uninit: Infinity }; words.set(k, w); }
+    return w;
+  };
+  for (const [sp, a, v] of t.init) word(sp, a).init = v >>> 0;
+  for (const s of P.steps) {
+    if (s.kind === null) continue;
+    const mn = (P.prog.get(s.pc) || {}).mn || "";
+    for (const ac of s.acc) {
+      const reg = P.regionOf(s.space, ac.addr);
+      if (!reg) continue;                         // private stack: not shown
+      const w = word(s.space, ac.addr);
+      let kind = s.kind;
+      if (kind === "A" && mn === "lr.w") kind = "R";
+      w.ev.push({ i: s.i, kind, row: s.row, lane: ac.lane, value: ac.value, mn });
+    }
+  }
+  for (const w of words.values()) {
+    const reg = P.regionOf(w.space, w.addr);
+    if (!reg) continue;
+    let cur = w.init;
+    for (const e of w.ev) {
+      if (e.kind === "W" || (e.kind === "A" && e.mn === "sc.w")) cur = e.value;
+      else if (e.kind === "A") cur = amo(e.mn, cur, e.value);
+      e.after = cur;
+    }
+    if (w.ev.length) reg.words.push(w);
+  }
+  for (const r of P.regions) r.words.sort((a, b) => a.addr - b.addr);
+  P.words = words; P.key = key;
+
+  // Findings and their occurrences
+  P.findings = t.findings.map((f, k) => ({ ...f, k, hits: [] }));
+  P.hits = t.hits.map(h => ({ f: h[0], i: h[1], j: h[2], space: h[3], addr: h[4], row: h[5] * nw + h[6], lane: h[7],
+                              orow: h[8] < 0 ? -1 : h[8] * nw + h[9], olane: h[10] }));
+  P.hitsAt = new Map();
+  for (const h of P.hits) {
+    const f = P.findings[h.f]; if (f) f.hits.push(h);
+    for (const i of new Set([h.i, h.j])) { if (!P.hitsAt.has(i)) P.hitsAt.set(i, []); P.hitsAt.get(i).push(h); }
+    const w = words.get(key(h.space, h.addr));
+    if (w) {
+      if (f && f.kind === "uninitialized read") w.uninit = Math.min(w.uninit, h.i);
+      else w.race = Math.min(w.race, h.i);
+    }
+  }
+
+  // Source lines, in file order
+  const lines = new Map();
+  for (const [pc, p] of P.prog) {
+    if (!p.loc) continue;
+    const m = p.loc.match(/^(.*):(\d+)$/); if (!m) continue;
+    const ln = +m[2];
+    if (!lines.has(ln)) lines.set(ln, { ln, file: m[1], src: p.src, pcs: [] });
+    lines.get(ln).pcs.push(pc);
+  }
+  P.lines = [...lines.values()].sort((a, b) => a.ln - b.ln);
+  P.lineOf = pc => { const p = P.prog.get(pc); const m = p && p.loc && p.loc.match(/:(\d+)$/); return m ? +m[1] : null; };
+
+  // Output check
+  const o = t.outcome;
+  P.diff = [];
+  if (o.got && o.expected && o.got.length === o.expected.length)
+    for (let k = 0; k < o.got.length; k++) if (o.got[k] >>> 0 !== o.expected[k] >>> 0) P.diff.push(k);
+  return P;
+}
+
+// ---------------------------------------------------------------------------
+// One pane: header, timeline, inspector, source, memory, findings
+// ---------------------------------------------------------------------------
+class Pane {
+  constructor(id, host, other) {
+    this.P = prepared(id); this.host = host; this.cursor = 0; this.sel = null; this.peer = null;
+    this.view = { start: 0, pps: 0 };            // first step shown, pixels per step (0 = fit)
+    this.collapsed = new Set();
+    this.build();
+    const first = this.P.hits.length ? this.P.hits[0].i : (this.P.t.outcome.finished ? 0 : this.P.n - 1);
+    this.setCursor(first, false);
+  }
+
+  build() {
+    const P = this.P, t = P.t, o = t.outcome;
+    const root = el("section", "pane"); this.root = root;
+    // Header
+    const head = el("div", "pane-head");
+    head.append(el("span", "title", t.kernel), el("span", "meta", `${t.config.sms} SM × ${t.config.warps} warps × ${t.config.lanes} lanes · ${t.scheduler} · ${P.n} steps${t.truncated ? " (truncated)" : ""}`));
+    const badges = el("span"); badges.style.display = "flex"; badges.style.gap = "6px"; badges.style.flexWrap = "wrap";
+    const badge = (ok, text) => { const b = el("span", "badge " + (ok ? "good" : "bad")); b.append(el("span", "ic", ok ? "✓" : "✕"), el("span", null, text)); return b; };
+    if (!o.finished) badges.append(badge(false, "stopped: " + (o.error_kind || "error")));
+    else if (o.output === "correct") badges.append(badge(true, "output correct"));
+    else if (o.output === "wrong") badges.append(badge(false, "output wrong"));
+    else badges.append(el("span", "badge", "output not checked"));
+    if (P.findings.length) badges.append(badge(false, `${P.findings.length} finding${P.findings.length > 1 ? "s" : ""}`));
+    else if (o.finished) badges.append(badge(true, "no findings"));
+    head.append(badges);
+    root.append(head);
+
+    // Timeline
+    const tl = el("div", "tl-wrap");
+    const ctr = el("div", "tl-controls");
+    const btn = (txt, title, fn) => { const b = el("button", null, txt); b.title = title; b.onclick = fn; ctr.append(b); return b; };
+    btn("◀", "Previous step (←)", () => this.setCursor(this.cursor - 1));
+    this.playBtn = btn("▶ play", "Play (space)", () => this.togglePlay());
+    btn("▶|", "Next step (→)", () => this.setCursor(this.cursor + 1));
+    this.slider = el("input"); this.slider.type = "range"; this.slider.min = 0; this.slider.max = Math.max(0, P.n - 1);
+    this.slider.oninput = () => this.setCursor(+this.slider.value);
+    ctr.append(this.slider);
+    btn("−", "Zoom out", () => this.zoom(1 / 1.6));
+    btn("+", "Zoom in", () => this.zoom(1.6));
+    btn("fit", "Fit all steps", () => { this.view = { start: 0, pps: 0 }; this.draw(); });
+    this.curLabel = el("span", "cur mono"); ctr.append(this.curLabel);
+    tl.append(ctr);
+    this.canvas = el("canvas", "tl"); tl.append(this.canvas);
+    const lg = el("div", "legend");
+    const item = (style, text, cls) => { const s = el("span"); const i = el("i", cls || ""); if (style) i.style.background = style; s.append(i, text); lg.append(s); };
+    // only what actually occurs in this run
+    const kinds = new Set(P.steps.map(s => s.kind)), bar = P.steps.some(s => (P.prog.get(s.pc) || {}).mn === "nx.bar");
+    item("var(--k-alu)", "compute");
+    if (kinds.has("R")) item("var(--k-read)", "load");
+    if (kinds.has("W")) item("var(--k-write)", "store");
+    if (kinds.has("A")) item("var(--k-atomic)", "atomic");
+    if (bar) item("var(--k-bar)", "barrier");
+    if (P.waits.length) item(null, "waiting at barrier", "hatch");
+    if (P.releases.length) item(null, "barrier release", "dash");
+    if (P.hits.length) item(null, "finding", "tri");
+    tl.append(lg);
+    root.append(tl);
+    this.wireCanvas();
+
+    // Panels
+    const panels = el("div", "panels");
+    const mk = title => { const p = el("div", "panel"); p.append(el("h3", null, title)); panels.append(p); return p; };
+    this.inspEl = el("div"); this.srcEl = el("div", "scroll mono");
+    const p1 = mk("This step"); p1.append(this.inspEl, el("h3", null, "Kernel source")); p1.lastChild.style.marginTop = "14px"; p1.append(this.srcEl);
+    this.memEl = el("div", "scroll"); const p2 = mk("Memory at this step"); p2.append(this.memLegend(), this.memEl);
+    this.finEl = el("div", "scroll"); const p3 = mk("Findings"); p3.append(this.finEl);
+    root.append(panels);
+    this.host.append(root);
+    this.buildSource(); this.buildMemory(); this.buildFindings();
+  }
+
+  memLegend() {
+    const lg = el("div", "legend"); lg.style.marginBottom = "8px";
+    const writers = new Set();
+    for (const w of this.P.words.values()) for (const e of w.ev) if (e.kind !== "R") writers.add(e.row);
+    for (const r of [...writers].sort((a, b) => a - b)) { const s = el("span"); const i = el("i"); i.style.background = `var(${SERIES[r % 8]})`; s.append(i, this.P.rowName(r)); lg.append(s); }
+    const add = (cls, txt, bg) => { const s = el("span"); const i = el("i", cls); if (bg) i.style.background = bg; s.append(i, txt); lg.append(s); };
+    const words = [...this.P.words.values()].filter(w => w.ev.length && this.P.regionOf(w.space, w.addr));
+    if (words.some(w => w.init !== undefined)) add("", "input", "var(--surface-2)");
+    if (words.some(w => w.init === undefined)) add("hatch", "not written yet");
+    if (words.some(w => w.race < Infinity || w.uninit < Infinity)) add("tri", "finding");
+    return lg;
+  }
+
+  // ---------------- timeline ----------------
+  geom() {
+    const W = this.canvas.clientWidth || 800, label = 58, top = 18, rowH = this.P.rows > 6 ? 16 : 20, gapSM = 6;
+    const H = top + this.P.rows * rowH + (this.P.nsm - 1) * gapSM + 8;
+    const plotW = W - label - 8;
+    const fit = plotW / Math.max(1, this.P.n);
+    const pps = this.view.pps || fit;
+    const maxStart = Math.max(0, this.P.n - plotW / pps);
+    const start = Math.min(Math.max(0, this.view.start), maxStart);
+    return { W, H, label, top, rowH, gapSM, plotW, pps, start,
+             x: i => label + (i - start) * pps,
+             y: r => top + r * rowH + Math.floor(r / this.P.nw) * gapSM,
+             stepAt: px => Math.floor((px - label) / pps + start) };
+  }
+  zoom(f, anchorStep) {
+    const g = this.geom();
+    const a = anchorStep ?? this.cursor;
+    const pps = Math.min(40, Math.max(g.plotW / Math.max(1, this.P.n), g.pps * f));
+    this.view.pps = pps;
+    this.view.start = a - (g.x(a) - g.label) / pps;
+    this.draw();
+  }
+  ensureVisible(i) {
+    if (!this.view.pps) return;
+    const g = this.geom(), vis = g.plotW / g.pps;
+    if (i < g.start || i > g.start + vis - 1) this.view.start = i - vis / 2;
+  }
+  draw() {
+    const P = this.P, c = this.canvas, g = this.geom(), dpr = window.devicePixelRatio || 1;
+    c.style.height = g.H + "px"; c.width = Math.round(g.W * dpr); c.height = Math.round(g.H * dpr);
+    const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, g.W, g.H);
+    const col = {
+      alu: cssVar("--k-alu"), R: cssVar("--k-read"), W: cssVar("--k-write"), A: cssVar("--k-atomic"), bar: cssVar("--k-bar"),
+      wait: cssVar("--wait"), good: cssVar("--good"), crit: cssVar("--critical"), text: cssVar("--text-2"), grid: cssVar("--grid"), cur: cssVar("--cursor"), sel: cssVar("--sel")
+    };
+    const visEnd = g.start + g.plotW / g.pps;
+    ctx.font = "11px system-ui, sans-serif"; ctx.textBaseline = "middle";
+    // row labels and guides
+    for (let r = 0; r < P.rows; r++) {
+      const y = g.y(r);
+      ctx.fillStyle = col.text; ctx.fillText(P.rowName(r), 6, y + g.rowH / 2);
+      ctx.fillStyle = col.grid; ctx.fillRect(g.label, y + g.rowH - 1, g.plotW, 1);
+    }
+    ctx.save(); ctx.beginPath(); ctx.rect(g.label, 0, g.plotW, g.H); ctx.clip();
+    // step axis ticks
+    const tickEvery = niceStep(80 / g.pps);
+    ctx.fillStyle = col.text; ctx.textAlign = "center";
+    for (let i = Math.ceil(g.start / tickEvery) * tickEvery; i < visEnd; i += tickEvery) {
+      const x = g.x(i); ctx.fillText(String(i), x, 8); ctx.fillStyle = col.grid; ctx.fillRect(x, 14, 1, g.H - 14); ctx.fillStyle = col.text;
+    }
+    ctx.textAlign = "left";
+    // barrier waits (hatched)
+    for (const w of P.waits) {
+      if (w.to < g.start || w.from > visEnd) continue;
+      const x0 = g.x(w.from + 1), x1 = g.x(w.to), y = g.y(w.row) + 3, h = g.rowH - 7;
+      if (x1 <= x0) continue;
+      ctx.fillStyle = col.wait; ctx.globalAlpha = .55; ctx.fillRect(x0, y, x1 - x0, h); ctx.globalAlpha = 1;
+      ctx.strokeStyle = col.wait; ctx.lineWidth = 1; ctx.beginPath();
+      for (let x = x0 - h; x < x1; x += 5) { ctx.moveTo(Math.max(x, x0), y + h - Math.max(0, x0 - x)); ctx.lineTo(Math.min(x + h, x1), y + Math.max(0, x + h - x1)); }
+      ctx.stroke();
+    }
+    // exited warps: thin line after exit
+    for (const [row, i] of P.exits) {
+      const y = g.y(row) + g.rowH / 2 - 1;
+      ctx.fillStyle = col.grid; ctx.fillRect(g.x(i + 1), y, Math.max(0, g.x(P.n) - g.x(i + 1)), 2);
+    }
+    // steps
+    const w = Math.max(1, g.pps - (g.pps > 4 ? 1 : 0));
+    const a = Math.max(0, Math.floor(g.start)), b = Math.min(P.n, Math.ceil(visEnd) + 1);
+    for (let i = a; i < b; i++) {
+      const s = P.steps[i];
+      const mn = (P.prog.get(s.pc) || {}).mn;
+      ctx.fillStyle = mn === "nx.bar" ? col.bar : s.kind ? col[s.kind] : col.alu;
+      const y = g.y(s.row) + 2;
+      ctx.fillRect(g.x(i), y, w, g.rowH - 5);
+    }
+    // releases
+    ctx.strokeStyle = col.good; ctx.lineWidth = 2; ctx.setLineDash([3, 2]);
+    for (const r of P.releases) {
+      if (r.i < g.start - 1 || r.i > visEnd) continue;
+      const x = g.x(r.i + 1), y0 = g.y(r.sm * P.nw), y1 = g.y(r.sm * P.nw + P.nw - 1) + g.rowH;
+      ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // findings: red triangles above the cell of each access involved
+    const marks = new Map();
+    for (const h of P.hits) {
+      marks.set(h.i + ":" + h.row, true);
+      if (h.orow >= 0) marks.set(h.j + ":" + h.orow, true);
+    }
+    ctx.fillStyle = col.crit;
+    for (const k of marks.keys()) {
+      const [i, row] = k.split(":").map(Number);
+      if (i < g.start - 1 || i > visEnd) continue;
+      const x = g.x(i) + Math.max(w, 1) / 2, y = g.y(row) + 1;
+      ctx.beginPath(); ctx.moveTo(x - 4, y - 1); ctx.lineTo(x + 4, y - 1); ctx.lineTo(x, y + 6); ctx.closePath(); ctx.fill();
+    }
+    // selected finding: link its two accesses
+    if (this.sel && this.sel.hit) {
+      const h = this.sel.hit;
+      if (h.orow >= 0 && (h.j !== h.i || h.orow !== h.row)) {
+        const x0 = g.x(h.j) + w / 2, y0 = g.y(h.orow) + g.rowH / 2, x1 = g.x(h.i) + w / 2, y1 = g.y(h.row) + g.rowH / 2;
+        ctx.strokeStyle = col.crit; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(x0 + (x1 - x0) / 2, y0 - 26, x0 + (x1 - x0) / 2, y1 - 26, x1, y1); ctx.stroke();
+        for (const [x, y] of [[x0, y0], [x1, y1]]) { ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.stroke(); }
+      }
+    }
+    // error at the last step
+    if (!P.t.outcome.finished && P.n) {
+      const s = P.steps[P.n - 1], x = g.x(P.n - 1) + w / 2, y = g.y(s.row) + g.rowH / 2;
+      ctx.strokeStyle = col.crit; ctx.lineWidth = 2.5; ctx.beginPath();
+      ctx.moveTo(x - 5, y - 5); ctx.lineTo(x + 5, y + 5); ctx.moveTo(x + 5, y - 5); ctx.lineTo(x - 5, y + 5); ctx.stroke();
+    }
+    // cursor
+    const cx = g.x(this.cursor) + w / 2;
+    ctx.fillStyle = col.cur; ctx.fillRect(cx - 1, 14, 2, g.H - 14);
+    ctx.restore();
+  }
+  wireCanvas() {
+    const c = this.canvas;
+    c.addEventListener("click", e => { const g = this.geom(); const i = g.stepAt(e.offsetX); if (i >= 0 && i < this.P.n) this.setCursor(i); });
+    c.addEventListener("wheel", e => {
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); const g = this.geom(); this.zoom(e.deltaY < 0 ? 1.25 : 0.8, g.stepAt(e.offsetX)); }
+      else if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        e.preventDefault(); const g = this.geom(); if (!this.view.pps) return;
+        this.view.start = g.start + (e.deltaX || e.deltaY) / g.pps; this.draw();
+      }
+    }, { passive: false });
+    c.addEventListener("mousemove", e => {
+      const g = this.geom(); const i = g.stepAt(e.offsetX);
+      if (i < 0 || i >= this.P.n || e.offsetX < g.label) { hideTip(); return; }
+      showTip(e, this.stepHtml(this.P.steps[i], true));
+    });
+    c.addEventListener("mouseleave", hideTip);
+  }
+
+  // ---------------- step description ----------------
+  stepHtml(s, short) {
+    const P = this.P, p = P.prog.get(s.pc) || { asm: "?", loc: "", src: "" };
+    let h = `<b>step ${s.i}</b> · ${P.rowName(s.row)} · pc ${hex(s.pc)}<br><span class="mono">${esc(p.asm)}</span>`;
+    if (p.loc) h += `<br><span class="mono">${esc(p.loc)}  ${esc(p.src)}</span>`;
+    if (s.kind) h += `<br>${accessSummary(P, s)}`;
+    if (s.bar === 1) h += "<br>arrived at the barrier and waits";
+    if (s.bar === 2) h += "<br>last to arrive: barrier releases every warp of this SM";
+    if (s.bar === 3) h += "<br>warp exits";
+    const hs = P.hitsAt.get(s.i);
+    if (hs) {
+      const ks = [...new Set(hs.map(h => P.findings[h.f].kind))];
+      h += `<br><b style="color:var(--critical)">✕ ${ks.join(", ")}</b> (${hs.length} at this step)`;
+    }
+    if (!P.t.outcome.finished && s.i === P.n - 1) h += `<br><b style="color:var(--critical)">✕ stopped here:</b> <span class="mono">${esc(P.t.outcome.error)}</span>`;
+    return h;
+  }
+
+  // ---------------- panels ----------------
+  buildSource() {
+    this.srcEl.innerHTML = "";
+    this.srcRows = new Map();
+    if (!this.P.lines.length) { this.srcEl.append(el("div", "note", "No line table (.lines) was loaded with this binary.")); return; }
+    const file = el("div", "note"); file.textContent = this.P.lines[0].file; file.style.marginBottom = "4px";
+    this.srcEl.append(file);
+    for (const L of this.P.lines) {
+      const r = el("div", "srcline"); r.append(el("span", "ln", String(L.ln)), el("span", null, L.src));
+      r.title = L.pcs.map(hex).join(" ");
+      this.srcEl.append(r); this.srcRows.set(L.ln, r);
+    }
+  }
+  buildMemory() {
+    const P = this.P;
+    this.memEl.innerHTML = ""; this.cellOf = new Map();
+    const regs = [...P.regions].filter(r => r.words.length)
+      .sort((a, b) => (b.space > 0) - (a.space > 0) || a.k - b.k);
+    if (!regs.length) { this.memEl.append(el("div", "note", "No shared or global memory was accessed.")); return; }
+    for (const r of regs) {
+      const box = el("div", "region");
+      const hd = el("div", "region-head");
+      const big = r.words.length > 128;
+      if (big && !this.collapsed.has("init:" + r.k)) { this.collapsed.add("init:" + r.k); this.collapsed.add(r.k); }
+      hd.append(el("b", null, r.name), el("span", "meta mono", `${hex(r.base)} · ${r.words.length} word${r.words.length > 1 ? "s" : ""}`));
+      const tg = el("button", null, this.collapsed.has(r.k) ? "show" : "hide");
+      tg.onclick = () => { this.collapsed.has(r.k) ? this.collapsed.delete(r.k) : this.collapsed.add(r.k); this.buildMemory(); this.updateMemory(); };
+      hd.append(tg); box.append(hd);
+      if (!this.collapsed.has(r.k)) {
+        const cells = el("div", "cells");
+        for (const w of r.words) {
+          const c = el("div", "cell mono");
+          c.addEventListener("mousemove", e => showTip(e, this.wordHtml(w)));
+          c.addEventListener("mouseleave", hideTip);
+          c.addEventListener("click", () => { const e = w.ev.find(e => e.i >= this.cursor) || w.ev[w.ev.length - 1]; if (e) this.setCursor(e.i); });
+          cells.append(c); this.cellOf.set(P.key(w.space, w.addr), { c, w });
+        }
+        box.append(cells);
+      }
+      this.memEl.append(box);
+    }
+  }
+  wordHtml(w) {
+    const P = this.P, reg = P.regionOf(w.space, w.addr);
+    const off = (w.addr - reg.base) / 4;
+    let h = `<b>${esc(reg.name)}</b> [${off}] · ${hex(w.addr)}<br>`;
+    h += w.init !== undefined ? `host value before the kernel: ${w.init}<br>` : "not written by the host<br>";
+    const k = lastIdx(w.ev, this.cursor);
+    const recent = w.ev.slice(Math.max(0, k - 5), k + 1);
+    if (recent.length) {
+      h += "<span class='mono'>";
+      for (const e of recent) h += `step ${e.i}: ${P.rowName(e.row)} lane ${e.lane} ${e.kind === "R" ? "read " + e.value : e.kind === "W" ? "wrote " + e.value : e.mn + (e.after !== undefined ? " → " + e.after : "")}\n`;
+      h += "</span>";
+    } else h += "not accessed yet at this step<br>";
+    if (w.race <= this.cursor) h += `<b style="color:var(--critical)">✕ raced</b> (first at step ${w.race})<br>`;
+    if (w.uninit <= this.cursor) h += `<b style="color:var(--critical)">✕ read before written</b> (step ${w.uninit})<br>`;
+    h += `<span class="note">${w.ev.length} accesses in the run · click to jump to the next one</span>`;
+    return h;
+  }
+  buildFindings() {
+    const P = this.P, o = P.t.outcome;
+    this.finEl.innerHTML = ""; this.finRows = [];
+    if (!o.finished) {
+      const d = el("div", "finding error");
+      const fk = el("div", "fk"); fk.append(el("span", "ic", "✕"), el("b", null, "error: " + (o.error_kind || "stopped")), el("span", "note", `at step ${P.n - 1}`));
+      d.append(fk, el("pre", null, o.error));
+      d.onclick = () => { this.select(null); this.setCursor(P.n - 1); };
+      this.finEl.append(d);
+    }
+    if (o.output === "wrong") {
+      const d = el("div", "finding");
+      const fk = el("div", "fk"); fk.append(el("span", "ic", "✕"), el("b", null, "wrong output"), el("span", "note", `${P.diff.length} of ${o.expected.length} words differ from the CPU result`));
+      const lines = P.diff.slice(0, 6).map(k => `out[${k}]  got ${o.got[k]}  expected ${o.expected[k]}`);
+      if (P.diff.length > 6) lines.push(`… ${P.diff.length - 6} more`);
+      d.append(fk, el("pre", null, lines.join("\n")));
+      d.onclick = () => { this.select(null); this.setCursor(P.n - 1); };
+      this.finEl.append(d);
+    }
+    for (const f of P.findings) {
+      const d = el("div", "finding");
+      const fk = el("div", "fk"); fk.append(el("span", "ic", "✕"), el("b", null, f.kind), el("span", "note", `${f.count}×`));
+      d.append(fk, el("pre", null, f.text));
+      d.onclick = () => this.select(f);
+      this.finEl.append(d); this.finRows.push({ f, d });
+    }
+    if (!this.finEl.children.length) this.finEl.append(el("div", "note", "None."));
+  }
+  select(f) {
+    if (!f) { this.sel = null; }
+    else if (this.sel && this.sel.f === f) { this.sel.n = (this.sel.n + 1) % Math.max(1, f.hits.length); this.sel.hit = f.hits[this.sel.n]; }
+    else this.sel = { f, n: 0, hit: f.hits[0] };
+    for (const r of this.finRows) r.d.classList.toggle("sel", !!this.sel && r.f === this.sel.f);
+    if (this.sel && this.sel.hit) {
+      const h = this.sel.hit;
+      const w = this.P.words.get(this.P.key(h.space, h.addr));
+      if (w) { const reg = this.P.regionOf(w.space, w.addr); if (reg && this.collapsed.has(reg.k)) { this.collapsed.delete(reg.k); this.buildMemory(); } }
+      this.setCursor(h.i);
+      const cell = this.cellOf.get(this.P.key(h.space, h.addr));
+      if (cell) cell.c.scrollIntoView({ block: "nearest" });
+    } else if (this.sel) {
+      const pcs = [this.sel.f.pc_a, this.sel.f.pc_b];
+      const s = this.P.steps.find(s => pcs.includes(s.pc)); if (s) this.setCursor(s.i);
+    } else this.draw();
+  }
+
+  // ---------------- cursor ----------------
+  setCursor(i, propagate = true) {
+    const P = this.P;
+    if (!P.n) return;
+    this.cursor = Math.max(0, Math.min(P.n - 1, i | 0));
+    this.slider.value = this.cursor;
+    this.ensureVisible(this.cursor);
+    this.draw();
+    this.updateInspector(); this.updateSource(); this.updateMemory();
+    if (propagate && this.peer && $("#sync").checked) this.peer.setCursor(this.cursor, false);
+    if (propagate) updateCompare();
+  }
+  updateInspector() {
+    const P = this.P, s = P.steps[this.cursor], p = P.prog.get(s.pc) || { asm: "?", loc: "", src: "" };
+    this.curLabel.textContent = `step ${this.cursor} / ${P.n - 1}`;
+    const rows = [
+      ["warp", P.nsm === 1 ? `warp ${s.w}` : `SM ${s.sm}, warp ${s.w}`],
+      ["pc", hex(s.pc)], ["instruction", p.asm], ["source", p.loc ? `${p.loc}  ${p.src}` : "—"],
+    ];
+    if (s.kind) rows.push(["memory", accessSummary(P, s, true)]);
+    if (s.bar) rows.push(["barrier", ["", "arrives and waits", "last to arrive: releases its SM", "warp exits"][s.bar]]);
+    this.inspEl.innerHTML = "";
+    for (const [k, v] of rows) { const r = el("div", "insp-row"); r.append(el("span", null, k), el("span", k === "instruction" || k === "pc" || k === "source" ? "mono" : null)); r.lastChild.innerHTML = v.includes("<") ? v : esc(v); this.inspEl.append(r); }
+    const hs = P.hitsAt.get(this.cursor);
+    if (hs) {
+      const r = el("div", "insp-row"); r.append(el("span", null, "found"), el("span"));
+      r.lastChild.innerHTML = `<b style="color:var(--critical)">✕</b> ` + esc([...new Set(hs.map(h => P.findings[h.f].kind))].join(", ")) + ` on ${new Set(hs.map(h => h.addr)).size} word(s)`;
+      this.inspEl.append(r);
+    }
+  }
+  updateSource() {
+    if (!this.srcRows) return;
+    const P = this.P, ln = P.lineOf(P.steps[this.cursor].pc);
+    const flag = new Set();
+    if (this.sel) for (const pc of [this.sel.f.pc_a, this.sel.f.pc_b]) { const l = P.lineOf(pc); if (l) flag.add(l); }
+    for (const [l, r] of this.srcRows) { r.classList.toggle("now", l === ln); r.classList.toggle("flag", flag.has(l)); }
+    const now = this.srcRows.get(ln); if (now) now.scrollIntoView({ block: "nearest" });
+  }
+  updateMemory() {
+    const P = this.P, t = this.cursor;
+    const selKey = this.sel && this.sel.hit ? P.key(this.sel.hit.space, this.sel.hit.addr) : null;
+    for (const [k, { c, w }] of this.cellOf) {
+      const idx = lastIdx(w.ev, t);
+      let writer = -1, val = w.init, touched = false;
+      for (let j = idx; j >= 0; j--) { const e = w.ev[j]; if (e.kind !== "R") { writer = e.row; break; } }
+      if (idx >= 0) val = w.ev[idx].after;
+      for (let j = idx; j >= 0 && w.ev[j].i === t; j--) touched = true;
+      const cls = ["cell", "mono"];
+      if (writer >= 0) { cls.push("w"); c.style.background = `var(${SERIES[writer % 8]})`; }
+      else { c.style.background = ""; cls.push(w.init !== undefined ? "host" : "uninit"); }
+      if (touched) cls.push("touch");
+      if (w.race <= t || w.uninit <= t) cls.push("race");
+      if (k === selKey) cls.push("selw");
+      c.className = cls.join(" ");
+      c.textContent = val === undefined ? "–" : short(val);
+    }
+  }
+  togglePlay() {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; this.playBtn.textContent = "▶ play"; return; }
+    this.playBtn.textContent = "❚❚ pause";
+    const per = Math.max(1, Math.round(this.P.n / 400));
+    this.timer = setInterval(() => {
+      if (this.cursor >= this.P.n - 1) { this.togglePlay(); return; }
+      this.setCursor(this.cursor + per);
+    }, 30);
+  }
+  destroy() { if (this.timer) clearInterval(this.timer); this.root.remove(); }
+}
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+function popcount(m) { let n = 0; for (; m; m >>>= 1) n += m & 1; return n; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function short(v) { v >>>= 0; return v < 100000 ? String(v) : v >= 0x80000000 && (v | 0) > -10000 ? String(v | 0) : "0x" + v.toString(16); }
+function lastIdx(ev, t) { let lo = 0, hi = ev.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (ev[m].i <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; }
+function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(1, x)))); for (const m of [1, 2, 5, 10]) if (m * p >= x) return m * p; return 10 * p; }
+function accessSummary(P, s, long) {
+  const kind = { R: "load", W: "store", A: (P.prog.get(s.pc) || {}).mn || "atomic" }[s.kind];
+  const reg = P.regionOf(s.space, s.acc[0].addr);
+  const where = reg ? reg.name : s.space ? `shared (sm ${s.space - 1})` : "private stack";
+  const addrs = s.acc.map(a => a.addr), lo = Math.min(...addrs), hi = Math.max(...addrs);
+  const words = new Set(addrs.map(a => a & ~3)).size;
+  let txt = `${kind}, ${s.acc.length} lane${s.acc.length > 1 ? "s" : ""} → ${esc(where)} ${hex(lo)}${hi !== lo ? "…" + hex(hi) : ""} (${words} word${words > 1 ? "s" : ""})`;
+  if (long) {
+    const vs = s.acc.slice(0, 8).map(a => `l${a.lane}:${short(a.value)}`).join(" ");
+    txt += `<br><span class="mono" style="color:var(--text-2)">${s.kind === "R" ? "values read" : "values"}: ${vs}${s.acc.length > 8 ? " …" : ""}</span>`;
+  }
+  return txt;
+}
+const tip = $("#tip");
+function showTip(e, html) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = Math.max(4, x) + "px"; tip.style.top = Math.max(4, y) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+
+// ---------------------------------------------------------------------------
+// Page: pickers, comparison banner, loading
+// ---------------------------------------------------------------------------
+let paneA = null, paneB = null, active = null;
+
+function fillPickers() {
+  const sa = $("#selA"), sb = $("#selB");
+  const keepA = sa.value, keepB = sb.value;
+  sa.innerHTML = ""; sb.innerHTML = "";
+  sb.append(new Option("— none —", ""));
+  const groups = new Map();
+  for (const e of LIB) { const g = e.t.kernel; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(e); }
+  for (const [g, list] of groups) {
+    const ga = document.createElement("optgroup"); ga.label = g;
+    const gb = document.createElement("optgroup"); gb.label = g;
+    for (const e of list) {
+      const t = e.t, lab = `${t.config.sms}×${t.config.warps} · ${t.label} · ${t.scheduler}`;
+      ga.append(new Option(lab, e.id)); gb.append(new Option(lab, e.id));
+    }
+    sa.append(ga); sb.append(gb);
+  }
+  if (keepA !== "") sa.value = keepA;
+  sb.value = keepB;
+}
+
+function partnerOf(id) {
+  const t = LIB[id].t;
+  const same = LIB.filter(e => e.id !== id && e.t.kernel === t.kernel && e.t.config.sms === t.config.sms && e.t.config.warps === t.config.warps);
+  const want = t.label === "fail" ? "pass" : t.label === "pass" ? "fail" : null;
+  return (want && same.find(e => e.t.label === want)) || null;
+}
+
+function show(idA, idB) {
+  if (paneA) paneA.destroy(); if (paneB) paneB.destroy();
+  paneA = paneB = null;
+  $("#empty").style.display = LIB.length ? "none" : "";
+  if (idA == null || idA === "") { updateCompare(); return; }
+  const host = $("#panes");
+  host.classList.toggle("two", idB != null && idB !== "");
+  $("#sync").parentElement.style.display = idB != null && idB !== "" ? "" : "none";
+  paneA = new Pane(+idA, host);
+  if (idB != null && idB !== "") { paneB = new Pane(+idB, host); paneA.peer = paneB; paneB.peer = paneA; }
+  active = paneA;
+  for (const p of [paneA, paneB]) if (p) p.root.addEventListener("mousedown", () => active = p);
+  $("#selA").value = idA; $("#selB").value = idB ?? "";
+  requestAnimationFrame(() => { paneA.draw(); if (paneB) paneB.draw(); });
+  updateCompare();
+}
+
+function updateCompare() {
+  const box = $("#compare");
+  if (!paneA || !paneB) { box.style.display = "none"; return; }
+  const A = paneA.P, B = paneB.P;
+  const out = P => { const o = P.t.outcome; return !o.finished ? "stopped with an error" : o.output === "correct" ? "<b>correct output</b>" : o.output === "wrong" ? "<b>wrong output</b>" : "output not checked"; };
+  box.style.display = "block";
+  box.innerHTML = `Left: ${out(A)} &nbsp;·&nbsp; Right: ${out(B)}` +
+    (A.t.kernel === B.t.kernel && A.hits.length && B.hits.length ? " &nbsp;·&nbsp; the race is reported in both" : "");
+}
+
+async function loadFiles(files) {
+  let last = null;
+  for (const f of files) {
+    try { const id = addTrace(JSON.parse(await f.text()), f.name); if (id != null) last = id; }
+    catch (err) { alert(f.name + ": " + err.message); }
+  }
+  fillPickers();
+  if (last != null) {
+    const p = partnerOf(last);
+    if (p && LIB[last].t.label === "pass") show(p.id, last);
+    else show(last, p ? p.id : "");
+  }
+}
+
+$("#openBtn").onclick = () => $("#file").click();
+$("#file").onchange = e => loadFiles([...e.target.files]);
+// A new trace brings its own pass/fail partner (same kernel and shape), never a stale comparison.
+$("#selA").onchange = e => { const id = +e.target.value; const p = partnerOf(id); show(id, p ? p.id : ""); };
+$("#selB").onchange = e => show($("#selA").value, e.target.value);
+$("#sync").onchange = () => { if (paneA && paneB && $("#sync").checked) paneB.setCursor(paneA.cursor, false); };
+let dragDepth = 0;
+addEventListener("dragenter", e => { e.preventDefault(); dragDepth++; $("#drop").style.display = "flex"; });
+addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; $("#drop").style.display = "none"; } });
+addEventListener("dragover", e => e.preventDefault());
+addEventListener("drop", e => { e.preventDefault(); dragDepth = 0; $("#drop").style.display = "none"; loadFiles([...e.dataTransfer.files]); });
+addEventListener("keydown", e => {
+  if (!active || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement.type !== "range") return;
+  if (e.key === "ArrowRight") { active.setCursor(active.cursor + (e.shiftKey ? 10 : 1)); e.preventDefault(); }
+  if (e.key === "ArrowLeft") { active.setCursor(active.cursor - (e.shiftKey ? 10 : 1)); e.preventDefault(); }
+  if (e.key === " ") { active.togglePlay(); e.preventDefault(); }
+});
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (paneA) paneA.draw(); if (paneB) paneB.draw(); }, 80); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (paneA) paneA.draw(); if (paneB) paneB.draw(); });
+
+// Embedded traces (viewer/bundle.py writes them here for a one-file demo).
+(function init() {
+  let emb = [];
+  try { emb = JSON.parse($("#embedded-traces").textContent || "[]"); } catch (e) {}
+  for (const t of emb) addTrace(t, t.kernel);
+  fillPickers();
+  if (LIB.length) { $("#openBtn").style.display = "none"; const p = partnerOf(0); show(0, p ? p.id : ""); }
+  else $("#empty").style.display = "";
+})();
+</script>
+</body>
+</html>

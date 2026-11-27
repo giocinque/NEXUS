@@ -1,0 +1,37 @@
+
+build/exchange/exchange-exit-yes.elf:	file format elf32-littleriscv
+
+Disassembly of section .text:
+
+80000000 <kernel>:
+80000000: f3 25 10 cc  	csrr	a1, 0xcc1
+80000004: 63 86 05 06  	beqz	a1, 0x80000070 <.LBB0_2>
+80000008: 73 26 00 fc  	csrr	a2, 0xfc0
+8000000c: f3 26 00 cc  	csrr	a3, 0xcc0
+80000010: 73 27 10 fc  	csrr	a4, 0xfc1
+80000014: f3 27 20 cc  	csrr	a5, 0xcc2
+80000018: 33 08 c7 02  	mul	a6, a4, a2
+8000001c: b3 07 f8 02  	mul	a5, a6, a5
+80000020: 33 08 b6 02  	mul	a6, a2, a1
+80000024: 33 08 d8 00  	add	a6, a6, a3
+80000028: b3 87 07 01  	add	a5, a5, a6
+8000002c: 93 88 87 3e  	addi	a7, a5, 0x3e8
+80000030: 13 18 28 00  	slli	a6, a6, 0x2
+80000034: b7 02 00 20  	lui	t0, 0x20000
+80000038: 33 08 58 00  	add	a6, a6, t0
+8000003c: 23 20 18 01  	sw	a7, 0x0(a6)
+80000040: 7b 00 00 00  	<unknown>
+80000044: 93 85 15 00  	addi	a1, a1, 0x1
+80000048: b3 f5 e5 02  	remu	a1, a1, a4
+8000004c: b3 85 c5 02  	mul	a1, a1, a2
+80000050: 93 95 25 00  	slli	a1, a1, 0x2
+80000054: 93 96 26 00  	slli	a3, a3, 0x2
+80000058: b3 86 56 00  	add	a3, a3, t0
+8000005c: b3 85 d5 00  	add	a1, a1, a3
+80000060: 83 a5 05 00  	lw	a1, 0x0(a1)
+80000064: 93 97 27 00  	slli	a5, a5, 0x2
+80000068: 33 05 f5 00  	add	a0, a0, a5
+8000006c: 23 20 b5 00  	sw	a1, 0x0(a0)
+
+80000070 <.LBB0_2>:
+80000070: 67 80 00 00  	ret

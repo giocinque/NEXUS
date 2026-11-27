@@ -1,0 +1,15 @@
+0x80000000	lanebranch-yes.c:5	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000004	lanebranch-yes.c:6	for (unsigned i = 0; i < laneIdx; ++i) out[gid] += 1;
+0x80000008	lanebranch-yes.c:5	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000000c	lanebranch-yes.c:5	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000010	lanebranch-yes.c:5	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000014	lanebranch-yes.c:5	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000018	lanebranch-yes.c:5	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000001c	lanebranch-yes.c:5	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000020	lanebranch-yes.c:5	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000003c	lanebranch-yes.c:6	for (unsigned i = 0; i < laneIdx; ++i) out[gid] += 1;
+0x80000040	lanebranch-yes.c:6	for (unsigned i = 0; i < laneIdx; ++i) out[gid] += 1;
+0x80000044	lanebranch-yes.c:6	for (unsigned i = 0; i < laneIdx; ++i) out[gid] += 1;
+0x80000048	lanebranch-yes.c:6	for (unsigned i = 0; i < laneIdx; ++i) out[gid] += 1;
+0x8000004c	lanebranch-yes.c:6	for (unsigned i = 0; i < laneIdx; ++i) out[gid] += 1;
+0x80000050	lanebranch-yes.c:7	}

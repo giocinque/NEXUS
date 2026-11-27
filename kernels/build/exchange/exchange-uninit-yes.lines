@@ -1,0 +1,38 @@
+0x80000000	exchange-uninit-yes.c:4	__global__ kernel(unsigned *out) {
+0x80000004	exchange-uninit-yes.c:6	unsigned warp = warpIdx, lanes = nx_lanes, lane = laneIdx;
+0x8000000c	exchange-uninit-yes.c:7	for (volatile unsigned spin = warp * 20; spin; spin = spin - 1) { }
+0x80000010	exchange-uninit-yes.c:7	for (volatile unsigned spin = warp * 20; spin; spin = spin - 1) { }
+0x80000014	exchange-uninit-yes.c:7	for (volatile unsigned spin = warp * 20; spin; spin = spin - 1) { }
+0x80000018	exchange-uninit-yes.c:6	unsigned warp = warpIdx, lanes = nx_lanes, lane = laneIdx;
+0x8000001c	exchange-uninit-yes.c:6	unsigned warp = warpIdx, lanes = nx_lanes, lane = laneIdx;
+0x80000020	exchange-uninit-yes.c:7	for (volatile unsigned spin = warp * 20; spin; spin = spin - 1) { }
+0x80000024	exchange-uninit-yes.c:7	for (volatile unsigned spin = warp * 20; spin; spin = spin - 1) { }
+0x80000028	exchange-uninit-yes.c:7	for (volatile unsigned spin = warp * 20; spin; spin = spin - 1) { }
+0x8000002c	exchange-uninit-yes.c:7	for (volatile unsigned spin = warp * 20; spin; spin = spin - 1) { }
+0x80000030	exchange-uninit-yes.c:7	for (volatile unsigned spin = warp * 20; spin; spin = spin - 1) { }
+0x80000034	exchange-uninit-yes.c:7	for (volatile unsigned spin = warp * 20; spin; spin = spin - 1) { }
+0x80000038	exchange-uninit-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000003c	exchange-uninit-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000040	exchange-uninit-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000044	exchange-uninit-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000048	exchange-uninit-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x8000004c	exchange-uninit-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000050	exchange-uninit-yes.c:8	unsigned gid = blockIdx.x * blockDim.x + threadIdx.x;
+0x80000054	exchange-uninit-yes.c:9	s[warp * lanes + lane] = gid + 1000;
+0x80000058	exchange-uninit-yes.c:9	s[warp * lanes + lane] = gid + 1000;
+0x8000005c	exchange-uninit-yes.c:9	s[warp * lanes + lane] = gid + 1000;
+0x80000060	exchange-uninit-yes.c:9	s[warp * lanes + lane] = gid + 1000;
+0x80000064	exchange-uninit-yes.c:9	s[warp * lanes + lane] = gid + 1000;
+0x80000068	exchange-uninit-yes.c:10	__syncthreads();
+0x8000006c	exchange-uninit-yes.c:11	unsigned nw = warp + 1;                             // should be (warp + 1) % warps
+0x80000070	exchange-uninit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000074	exchange-uninit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000078	exchange-uninit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x8000007c	exchange-uninit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000080	exchange-uninit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000084	exchange-uninit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000088	exchange-uninit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x8000008c	exchange-uninit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000090	exchange-uninit-yes.c:12	out[gid] = s[nw * lanes + lane];
+0x80000094	exchange-uninit-yes.c:13	}
+0x80000098	exchange-uninit-yes.c:13	}

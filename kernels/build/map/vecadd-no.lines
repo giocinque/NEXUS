@@ -1,0 +1,30 @@
+0x80000000	vecadd-no.c:4	unsigned stride = blockDim.x * gridDim.x;
+0x80000004	vecadd-no.c:4	unsigned stride = blockDim.x * gridDim.x;
+0x80000008	vecadd-no.c:4	unsigned stride = blockDim.x * gridDim.x;
+0x8000000c	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000010	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000014	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000018	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000001c	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000020	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000024	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000028	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000034	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000038	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000003c	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000040	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000044	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000048	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000004c	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000050	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000054	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000058	vecadd-no.c:6	C[i] = A[i] + B[i];
+0x8000005c	vecadd-no.c:6	C[i] = A[i] + B[i];
+0x80000060	vecadd-no.c:6	C[i] = A[i] + B[i];
+0x80000064	vecadd-no.c:6	C[i] = A[i] + B[i];
+0x80000068	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000006c	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000070	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000074	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000078	vecadd-no.c:5	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000007c	vecadd-no.c:7	}

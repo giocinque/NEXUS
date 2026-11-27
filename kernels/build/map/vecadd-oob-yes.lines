@@ -1,0 +1,31 @@
+0x80000000	vecadd-oob-yes.c:5	unsigned stride = blockDim.x * gridDim.x;
+0x80000004	vecadd-oob-yes.c:5	unsigned stride = blockDim.x * gridDim.x;
+0x80000008	vecadd-oob-yes.c:5	unsigned stride = blockDim.x * gridDim.x;
+0x8000000c	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000010	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000014	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000018	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000001c	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000020	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000024	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000028	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000034	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000038	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000003c	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000040	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000044	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000048	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000004c	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000050	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000054	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000058	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000005c	vecadd-oob-yes.c:7	C[i + 1] = A[i] + B[i];
+0x80000060	vecadd-oob-yes.c:7	C[i + 1] = A[i] + B[i];
+0x80000064	vecadd-oob-yes.c:7	C[i + 1] = A[i] + B[i];
+0x80000068	vecadd-oob-yes.c:7	C[i + 1] = A[i] + B[i];
+0x8000006c	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000070	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000074	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000078	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x8000007c	vecadd-oob-yes.c:6	for (unsigned i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += stride)
+0x80000080	vecadd-oob-yes.c:8	}

@@ -268,14 +268,17 @@ access, and the NEXUS extension (D22). No floating point (F) yet.
 
 ### D4. Separate instruction and data memories (Harvard)
 **Decision.** `InstrMemory` (word-addressed, read-only while a kernel runs) and
-`DataMemory` (byte-addressed) are separate objects with separate address ranges.
+`DataMemory` (byte-addressed, little-endian like RISC-V) are separate objects
+with separate address ranges.
 
 **Why.**
-- GPUs fetch kernel code through a dedicated instruction path, separate from
-  per-thread data accesses.
+- GPUs fetch kernel code through a dedicated instruction path (the instruction
+  cache), separate from per-thread data accesses.
 - Kernels cannot overwrite their own code: a wild store faults instead of
   corrupting instructions, which would be very hard to debug.
 - Data-memory statistics count only real data traffic, not instruction fetches.
+  This mattered later: the race checker (D26) sees exactly the kernel's data
+  accesses and nothing else.
 
 **Rejected.** One unified memory (von Neumann). It is simpler to load a program
 into, but the advantages above outweigh that; a loader can still place each
@@ -363,13 +366,15 @@ instruction stream, 32 data streams. That is SIMT on a SIMD datapath.
 ### D2. Warp = 32 threads, one PC per warp, plus a thread mask
 **Decision.** A warp has one program counter and a 32-bit active-thread mask.
 Every thread in the warp runs the same instruction in the same step (lockstep).
+The register file is laid out as warps × 32 threads × 32 registers.
 
 **Why.**
 - **32** is the CUDA warp size; CUDA kernels and the reductions we test assume it.
 - **One PC per warp** is what makes this SIMT rather than 32 independent CPUs:
   fetch and decode are shared, as in a GPU's SIMD front end.
 - **The thread mask** is the hook for divergence (D9), partial warps and warp
-  control. A 32-bit mask fits exactly in one `uint32_t`.
+  control. A 32-bit mask fits exactly in one `uint32_t`, which is also why
+  `RegFile` limits a warp to 32 threads.
 
 ### D3. Decode once per warp, execute per lane
 **Decision.** `decode()` runs once per warp instruction. The resulting `Instr` is
